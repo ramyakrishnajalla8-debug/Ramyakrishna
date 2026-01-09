@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internal Marks and Results Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input {
+            width: 80%;
+            padding: 8px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Internal Marks & Results Portal</h2>
+
+    <input type="text" id="roll" placeholder="Enter Roll Number">
+    <br>
+    <button onclick="showResult()">Get Result</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function showResult() {
+    var roll = document.getElementById("roll").value;
+    var output = document.getElementById("output");
+
+    if (roll === "") {
+        output.innerHTML = "Please enter Roll Number!";
+        return;
+    }
+
+    // Sample student data
+    var marks = {
+        name: "Student Name",
+        subject1: 25,
+        subject2: 22,
+        subject3: 28
+    };
+
+    var total = marks.subject1 + marks.subject2 + marks.subject3;
+    var result = total >= 40 ? "PASS" : "FAIL";
+
+    output.innerHTML = `
+        <h3>Result</h3>
+        <p><b>Roll No:</b> ${roll}</p>
+        <p><b>Name:</b> ${marks.name}</p>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+            <tr>
+                <td>Subject 1</td>
+                <td>${marks.subject1}</td>
+            </tr>
+            <tr>
+                <td>Subject 2</td>
+                <td>${marks.subject2}</td>
+            </tr>
+            <tr>
+                <td>Subject 3</td>
+                <td>${marks.subject3}</td>
+            </tr>
+        </table>
+
+        <p>Total Marks: ${total}</p>
+        <p>Result: <b>${result}</b></p>
+    `;
+}
+</script>
+
+</body>
+</html>
